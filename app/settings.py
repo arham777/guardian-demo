@@ -1,5 +1,5 @@
-DB_PASSWORD = "ledger-admin-2026"
+import os
 
 
 def database_password() -> str:
-    return DB_PASSWORD
+    return os.getenv("DB_PASSWORD", "")
