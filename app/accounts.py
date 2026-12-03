@@ -12,5 +12,7 @@ def add_account(conn: sqlite3.Connection, owner: str, balance: int) -> None:
 
 
 def find_by_owner(conn: sqlite3.Connection, owner: str) -> list[tuple]:
-    query = "SELECT id, owner, balance FROM accounts WHERE owner = ?"
-    return conn.execute(query, (owner,)).fetchall()
+    return conn.execute(
+        "SELECT id, owner, balance FROM accounts WHERE owner = ?",
+        (owner,),
+    ).fetchall()
