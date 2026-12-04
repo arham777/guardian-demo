@@ -12,3 +12,10 @@ def test_unknown_owner_finds_nothing():
     conn = connect()
     add_account(conn, "sana", 120)
     assert find_by_owner(conn, "nobody") == []
+
+
+def test_sql_injection_prevention():
+    conn = connect()
+    add_account(conn, "sana", 120)
+    malicious_owner = "sana' OR 1=1 --"
+    assert find_by_owner(conn, malicious_owner) == []
