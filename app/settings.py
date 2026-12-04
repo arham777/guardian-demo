@@ -1,5 +1,7 @@
-DB_PASSWORD = "ledger-admin-2026"
-
+import os
 
 def database_password() -> str:
-    return DB_PASSWORD
+    pwd = os.getenv("DB_PASSWORD")
+    if pwd is None:
+        raise RuntimeError("Database password not set in environment")
+    return pwd
